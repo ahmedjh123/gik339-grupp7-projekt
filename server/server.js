@@ -123,6 +123,3 @@ server.use((error, req, res, next) => {
 server.listen(PORT, () => {
   console.log(`Servern körs på http://localhost:${PORT}`);
 });
-
-
-f
