@@ -160,6 +160,11 @@ main .panel {
   .hero {
     background-position: 30% center;
   }
+
+  /* Smal skärm: texten täcker mer av bilden, så tona hela bannern */
+  .hero::before {
+    background: linear-gradient(0deg, rgba(9, 9, 11, 0.85) 0%, rgba(9, 9, 11, 0.55) 55%, rgba(9, 9, 11, 0.45) 100%);
+  }
 }
 
 /* ---------- Sök (glas-effekt mot bilden) ---------- */
@@ -214,30 +219,13 @@ main .panel {
   }
 }
 
-/* ---------- Panel + lista ---------- */
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--bs-border-color);
-  border-radius: 0.75rem;
-  overflow: hidden;
-}
-
-/* Samma kolumner för rubrikrad och bilrader */
-.list-head,
-.car-row {
-  grid-template-columns: minmax(0, 2.4fr) 0.9fr 1fr 0.8fr 1fr 84px;
-  align-items: center;
-  gap: 1rem;
-  padding: 0 1.25rem;
-}
-
+/* ---------- Lista ----------
+   Layouten (row/col), avstånd, ramar och text sköts av Bootstrap-klasser
+   i HTML och ui.js. Här finns bara det Bootstrap saknar. */
 .list-head {
-  height: 40px;
   background: var(--muted-bg);
-  border-bottom: 1px solid var(--bs-border-color);
-  font-size: 0.75rem;
-  font-weight: 500;
   color: var(--bs-secondary-color);
+  font-weight: 500;
 }
 
 .sort-btn {
@@ -256,23 +244,14 @@ main .panel {
   color: var(--ink);
 }
 
-.car-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
+/* Kolumnen "color" styr radens markering till vänster */
 .car-row {
-  display: grid;
-  min-height: 68px;
-  border-bottom: 1px solid var(--bs-border-color);
-  /* Kolumnen "color" styr radens markering till vänster */
   box-shadow: inset 3px 0 0 var(--car-color);
   transition: background-color 0.15s ease;
 }
 
 .car-row:last-child {
-  border-bottom: 0;
+  border-bottom: 0 !important;
 }
 
 .car-row:hover {
@@ -283,23 +262,12 @@ main .panel {
   animation: highlight 1.6s ease;
 }
 
-.car-main {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  min-width: 0;
-}
-
 .car-logo {
   width: 40px;
   height: 40px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border: 1px solid var(--bs-border-color);
-  border-radius: 0.5rem;
-  background: var(--surface);
-  color: var(--bs-secondary-color);
 }
 
 .car-logo img {
@@ -308,116 +276,29 @@ main .panel {
   object-fit: contain;
 }
 
-.car-name {
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.car-meta {
-  font-size: 0.8rem;
-  color: var(--bs-secondary-color);
-}
-
-.car-price {
-  font-weight: 500;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.car-year {
-  font-variant-numeric: tabular-nums;
-}
-
-.fuel-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid var(--bs-border-color);
-  color: #3f3f46;
-  text-transform: capitalize;
-}
-
 .color-swatch {
   width: 16px;
   height: 16px;
-  display: inline-block;
   vertical-align: middle;
-  border-radius: 50%;
   background: var(--car-color);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
-.car-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.25rem;
-}
-
-.icon-btn {
+/* Diskreta ikonknappar (ändra / ta bort) */
+.btn-icon {
+  --bs-btn-color: var(--bs-secondary-color);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--muted-bg);
+  --bs-btn-active-bg: var(--muted-bg);
   width: 32px;
   height: 32px;
-  display: grid;
-  place-items: center;
+  padding: 0;
   border: 0;
-  border-radius: 0.4rem;
-  background: none;
-  color: var(--bs-secondary-color);
 }
 
-.icon-btn:hover {
-  background: var(--muted-bg);
-  color: var(--ink);
-}
-
-.icon-btn.danger:hover {
-  background: #fef2f2;
-  color: #dc2626;
-}
-
-/* Mobil: bil + pris på samma rad, åtgärder under */
-@media (max-width: 767.98px) {
-  .car-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'main  price'
-      'main  actions';
-    row-gap: 0.1rem;
-    padding: 0.85rem 1rem;
-  }
-
-  .car-main { grid-area: main; }
-  .car-price { grid-area: price; }
-  .car-actions { grid-area: actions; }
-}
-
-/* ---------- Tomt läge / laddning ---------- */
-.empty-state {
-  padding: 3.5rem 1.5rem;
-  text-align: center;
-  color: var(--bs-secondary-color);
-}
-
-.empty-state .bi {
-  font-size: 1.5rem;
-  color: #a1a1aa;
-}
-
-.empty-state h3 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin: 0.75rem 0 0.25rem;
-}
-
-.skeleton {
-  display: block;
-  border-radius: 0.375rem;
-  background: var(--muted-bg);
-  animation: pulse 1.4s ease-in-out infinite;
+.btn-icon-danger {
+  --bs-btn-hover-color: #dc2626;
+  --bs-btn-hover-bg: #fef2f2;
 }
 
 /* ---------- Formulärpanel ---------- */
@@ -586,10 +467,6 @@ main .panel {
 }
 
 /* ---------- Animationer ---------- */
-@keyframes pulse {
-  50% { opacity: 0.5; }
-}
-
 @keyframes highlight {
   from { background-color: #f4f4f5; }
   to   { background-color: transparent; }
@@ -602,9 +479,4 @@ main .panel {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* Låter långa namn kortas av med … inuti flex-layouten */
-.min-w-0 {
-  min-width: 0;
 }

@@ -107,6 +107,19 @@ server.delete('/cars/:id', (req, res) => {
   }
 });
 
+/* ---------- Felhantering ---------- */
+// Okänd endpoint → 404 i JSON-format
+server.use((req, res) => {
+  res.status(404).json({ message: 'Endpointen finns inte.' });
+});
+
+// Fel som inte fångats ovan (t.ex. trasig JSON i body) → JSON-svar
+server.use((error, req, res, next) => {
+  const status = error.status || 500;
+  const message = status === 400 ? 'Förfrågan innehåller ogiltig JSON.' : 'Ett oväntat fel uppstod.';
+  res.status(status).json({ message });
+});
+
 server.listen(PORT, () => {
   console.log(`Servern körs på http://localhost:${PORT}`);
 });

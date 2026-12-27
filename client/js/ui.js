@@ -49,29 +49,37 @@ export function renderCars(cars, { query = '', highlightId = null } = {}) {
   carList.replaceChildren(...cars.map((car) => createRow(car, car.id === highlightId)));
 }
 
+// Varje rad byggs med Bootstraps grid (row/col) – på mobil visas
+// bil + pris, från md-bredd visas alla kolumner.
 function createRow(car, highlight) {
   const li = document.createElement('li');
-  li.className = `car-row${highlight ? ' is-new' : ''}`;
+  li.className = `car-row row g-0 align-items-center px-3 px-md-4 py-3 border-bottom${
+    highlight ? ' is-new' : ''
+  }`;
   li.dataset.id = car.id; // id lagras osynligt i data-attribut
   li.style.setProperty('--car-color', car.color); // färgen styr designen
 
   li.innerHTML = `
-    <div class="car-main">
-      <div class="car-logo"><i class="bi bi-car-front"></i></div>
-      <div class="min-w-0">
-        <div class="car-name"></div>
-        <div class="car-meta d-md-none">${car.year} · ${car.fuel}</div>
+    <div class="col-8 col-md-4 d-flex align-items-center gap-3">
+      <div class="car-logo rounded-2 border bg-white"><i class="bi bi-car-front text-secondary"></i></div>
+      <div class="overflow-hidden">
+        <div class="car-name fw-medium text-truncate"></div>
+        <div class="small text-secondary text-capitalize d-md-none">${car.year} · ${car.fuel}</div>
       </div>
     </div>
-    <div class="car-year text-secondary d-none d-md-block">${car.year}</div>
-    <div class="d-none d-md-block"><span class="fuel-tag">${car.fuel}</span></div>
-    <div class="d-none d-md-block"><span class="color-swatch" title="${car.color}"></span></div>
-    <div class="car-price">${formatPrice(car.price)}</div>
-    <div class="car-actions">
-      <button type="button" class="icon-btn" data-action="edit" aria-label="Ändra" title="Ändra">
+    <div class="col-md-2 d-none d-md-block text-secondary">${car.year}</div>
+    <div class="col-md-2 d-none d-md-block">
+      <span class="badge rounded-pill border text-body fw-medium text-capitalize">${car.fuel}</span>
+    </div>
+    <div class="col-md-1 d-none d-md-block">
+      <span class="color-swatch rounded-circle d-inline-block" title="${car.color}"></span>
+    </div>
+    <div class="col-4 col-md-2 text-end fw-medium">${formatPrice(car.price)}</div>
+    <div class="col-12 col-md-1 d-flex justify-content-end gap-1 mt-1 mt-md-0">
+      <button type="button" class="btn btn-sm btn-icon" data-action="edit" aria-label="Ändra" title="Ändra">
         <i class="bi bi-pencil"></i>
       </button>
-      <button type="button" class="icon-btn danger" data-action="delete" aria-label="Ta bort" title="Ta bort">
+      <button type="button" class="btn btn-sm btn-icon btn-icon-danger" data-action="delete" aria-label="Ta bort" title="Ta bort">
         <i class="bi bi-trash3"></i>
       </button>
     </div>`;
@@ -86,18 +94,18 @@ function createRow(car, highlight) {
   return li;
 }
 
+// Platshållare medan listan laddas (Bootstraps placeholder-komponent)
 export function renderLoading() {
   const row = `
-    <li class="car-row" style="--car-color: transparent">
-      <div class="car-main">
-        <span class="skeleton" style="width:40px;height:40px"></span>
-        <span class="skeleton" style="width:140px;height:12px"></span>
+    <li class="row g-0 align-items-center px-3 px-md-4 py-3 border-bottom placeholder-glow">
+      <div class="col-8 col-md-4 d-flex align-items-center gap-3">
+        <span class="placeholder rounded-2" style="width: 40px; height: 40px"></span>
+        <span class="placeholder col-6"></span>
       </div>
-      <span class="skeleton d-none d-md-block" style="width:40px;height:12px"></span>
-      <span class="skeleton d-none d-md-block" style="width:56px;height:12px"></span>
-      <span class="skeleton d-none d-md-block" style="width:16px;height:16px"></span>
-      <span class="skeleton ms-auto" style="width:80px;height:12px"></span>
-      <span></span>
+      <div class="col-md-2 d-none d-md-block"><span class="placeholder col-5"></span></div>
+      <div class="col-md-2 d-none d-md-block"><span class="placeholder col-6"></span></div>
+      <div class="col-md-1 d-none d-md-block"><span class="placeholder col-4"></span></div>
+      <div class="col-4 col-md-2 text-end"><span class="placeholder col-8"></span></div>
     </li>`;
   carList.innerHTML = row.repeat(4);
 }
@@ -126,9 +134,9 @@ export function renderSortState({ key, direction }) {
 /* ---------- Hjälpfunktioner ---------- */
 function emptyState(icon, title, text, extra = '') {
   return `
-    <li class="empty-state">
-      <i class="bi ${icon}"></i>
-      <h3>${title}</h3>
+    <li class="text-center text-secondary py-5 px-4">
+      <i class="bi ${icon} fs-4"></i>
+      <h3 class="h6 fw-semibold text-body mt-3 mb-1">${title}</h3>
       <p class="small mb-0">${text}</p>
       ${extra}
     </li>`;

@@ -60,18 +60,23 @@
 
     <main class="container pb-5">
       <!-- ===== Lista (R) – raderna skapas från API:et ===== -->
-      <section class="panel" aria-label="Lista med bilar">
-        <div class="list-head d-none d-md-grid" role="row">
-          <button type="button" class="sort-btn" data-sort="name">Bil <i class="bi"></i></button>
-          <button type="button" class="sort-btn" data-sort="year">Årsmodell <i class="bi"></i></button>
-          <span>Drivmedel</span>
-          <span>Färg</span>
-          <button type="button" class="sort-btn justify-content-end" data-sort="price">
-            Pris <i class="bi"></i>
-          </button>
-          <span class="visually-hidden">Åtgärder</span>
+      <section class="panel bg-white border rounded-3 overflow-hidden" aria-label="Lista med bilar">
+        <!-- Rubrikrad – samma Bootstrap-kolumner som raderna i listan -->
+        <div class="list-head row g-0 align-items-center px-4 py-2 border-bottom small d-none d-md-flex">
+          <div class="col-md-4">
+            <button type="button" class="sort-btn" data-sort="name">Bil <i class="bi"></i></button>
+          </div>
+          <div class="col-md-2">
+            <button type="button" class="sort-btn" data-sort="year">Årsmodell <i class="bi"></i></button>
+          </div>
+          <div class="col-md-2">Drivmedel</div>
+          <div class="col-md-1">Färg</div>
+          <div class="col-md-2 text-end">
+            <button type="button" class="sort-btn" data-sort="price">Pris <i class="bi"></i></button>
+          </div>
+          <div class="col-md-1"><span class="visually-hidden">Åtgärder</span></div>
         </div>
-        <ul id="carList" class="car-list"></ul>
+        <ul id="carList" class="list-unstyled mb-0"></ul>
       </section>
     </main>
 
