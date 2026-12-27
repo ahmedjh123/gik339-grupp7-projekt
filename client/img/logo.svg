@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 24" fill="none">
+  <!-- Registreringsskylt: vit platta, blått band till vänster, ett "B" -->
+  <rect x="0.75" y="0.75" width="32.5" height="22.5" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <path d="M4.75 1.5H9.5V22.5H4.75A3.25 3.25 0 0 1 1.5 19.25V4.75A3.25 3.25 0 0 1 4.75 1.5Z" fill="#1d4ed8"/>
+  <circle cx="5.5" cy="6.25" r="1.9" stroke="#facc15" stroke-width="0.9"/>
+  <path d="M17 6h4.5a3 3 0 0 1 0 6H17V6Zm0 6h5a3 3 0 0 1 0 6h-5v-6Z" stroke="#18181b" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

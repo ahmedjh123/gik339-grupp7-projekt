@@ -1,0 +1,610 @@
+/* =========================================================
+   Bilregistret – egen styling ovanpå Bootstrap 5.
+   Bootstrap står för grid, formulär, offcanvas, modal och toast.
+   Här justeras färger, typografi och listans layout.
+   ========================================================= */
+
+:root {
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-font-size: 0.9375rem;
+  --bs-body-color: #18181b;
+  --bs-body-bg: #fafafa;
+  --bs-secondary-color: #71717a;
+  --bs-border-color: #e4e4e7;
+  --bs-border-radius: 0.5rem;
+
+  --surface: #ffffff;
+  --muted-bg: #f4f4f5;
+  --ink: #18181b;
+  --focus-ring: 0 0 0 3px rgba(24, 24, 27, 0.1);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Knappar ---------- */
+.btn {
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.btn-dark {
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: #3f3f46;
+  --bs-btn-hover-border-color: #3f3f46;
+}
+
+.btn-light {
+  --bs-btn-bg: var(--surface);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-bg: var(--muted-bg);
+  --bs-btn-hover-border-color: var(--bs-border-color);
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus {
+  border-color: #a1a1aa;
+  box-shadow: var(--focus-ring);
+}
+
+kbd {
+  font-family: inherit;
+  font-size: 0.7rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+}
+
+/* ---------- Sidhuvud (ligger ovanpå bildbannern) ---------- */
+.app-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1030;
+  padding: 0.75rem 0;
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.app-brand strong {
+  font-weight: 600;
+}
+
+.app-brand span {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.app-header .btn-light {
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-bg: #e4e4e7;
+  --bs-btn-hover-border-color: #e4e4e7;
+}
+
+.app-header kbd {
+  background: var(--muted-bg);
+  color: var(--bs-secondary-color);
+}
+
+/* ---------- Bildbanner ---------- */
+/* Höjden följer bildens proportioner så att bilarna alltid syns.
+   Rubrik och sök ligger nere på den mörka asfalten. */
+.hero {
+  position: relative;
+  min-height: clamp(300px, 24vw, 370px); /* låg banner – listan syns direkt */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5rem 0 5.25rem; /* utrymme under för listan som överlappar */
+  color: #fff;
+  background: #1c1917 url('../img/hero.jpg') center 55% / cover no-repeat;
+}
+
+/* Mörkt upptill (bakom menyn) och nedtill (bakom texten) */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(9, 9, 11, 0.55) 0%, transparent 22%),
+    linear-gradient(0deg, rgba(9, 9, 11, 0.8) 0%, rgba(9, 9, 11, 0.45) 28%, transparent 55%);
+}
+
+.hero .container {
+  position: relative;
+}
+
+.page-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Listan lägger sig en bit upp över bannern */
+main .panel {
+  position: relative;
+  margin-top: -3.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.page-title,
+.page-subtitle {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    background-position: 30% center;
+  }
+}
+
+/* ---------- Sök (glas-effekt mot bilden) ---------- */
+.search {
+  position: relative;
+}
+
+.search .bi-search {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  z-index: 2; /* ovanför fältets blur-effekt */
+}
+
+.search .form-control {
+  padding-left: 2.2rem;
+  padding-right: 2.2rem;
+  min-width: 300px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.search .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search .form-control:focus {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+.search kbd {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 2;
+}
+
+@media (max-width: 767.98px) {
+  .search .form-control {
+    min-width: 0;
+  }
+}
+
+/* ---------- Panel + lista ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* Samma kolumner för rubrikrad och bilrader */
+.list-head,
+.car-row {
+  grid-template-columns: minmax(0, 2.4fr) 0.9fr 1fr 0.8fr 1fr 84px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.25rem;
+}
+
+.list-head {
+  height: 40px;
+  background: var(--muted-bg);
+  border-bottom: 1px solid var(--bs-border-color);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--bs-secondary-color);
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.sort-btn:hover,
+.sort-btn.active {
+  color: var(--ink);
+}
+
+.car-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.car-row {
+  display: grid;
+  min-height: 68px;
+  border-bottom: 1px solid var(--bs-border-color);
+  /* Kolumnen "color" styr radens markering till vänster */
+  box-shadow: inset 3px 0 0 var(--car-color);
+  transition: background-color 0.15s ease;
+}
+
+.car-row:last-child {
+  border-bottom: 0;
+}
+
+.car-row:hover {
+  background: #fcfcfc;
+}
+
+.car-row.is-new {
+  animation: highlight 1.6s ease;
+}
+
+.car-main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.car-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--bs-secondary-color);
+}
+
+.car-logo img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.car-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.car-meta {
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+}
+
+.car-price {
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.car-year {
+  font-variant-numeric: tabular-nums;
+}
+
+.fuel-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--bs-border-color);
+  color: #3f3f46;
+  text-transform: capitalize;
+}
+
+.color-swatch {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--car-color);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.car-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--bs-secondary-color);
+}
+
+.icon-btn:hover {
+  background: var(--muted-bg);
+  color: var(--ink);
+}
+
+.icon-btn.danger:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* Mobil: bil + pris på samma rad, åtgärder under */
+@media (max-width: 767.98px) {
+  .car-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'main  price'
+      'main  actions';
+    row-gap: 0.1rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .car-main { grid-area: main; }
+  .car-price { grid-area: price; }
+  .car-actions { grid-area: actions; }
+}
+
+/* ---------- Tomt läge / laddning ---------- */
+.empty-state {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  color: var(--bs-secondary-color);
+}
+
+.empty-state .bi {
+  font-size: 1.5rem;
+  color: #a1a1aa;
+}
+
+.empty-state h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0.75rem 0 0.25rem;
+}
+
+.skeleton {
+  display: block;
+  border-radius: 0.375rem;
+  background: var(--muted-bg);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+/* ---------- Formulärpanel ---------- */
+.form-panel {
+  --bs-offcanvas-width: 440px;
+  border-left: 1px solid var(--bs-border-color) !important;
+}
+
+.form-panel .offcanvas-header {
+  align-items: flex-start;
+  padding: 1.5rem 1.5rem 0.5rem;
+}
+
+.form-panel .offcanvas-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.form-panel .offcanvas-body {
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.form-hint {
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color);
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.form-control,
+.input-group-text {
+  border-color: var(--bs-border-color);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.input-group-text {
+  background: var(--muted-bg);
+  color: var(--bs-secondary-color);
+  font-size: 0.85rem;
+}
+
+.logo-slot {
+  width: 44px;
+  justify-content: center;
+  background: var(--surface);
+}
+
+.logo-slot img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* Segmenterad kontroll för drivmedel */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 3px;
+  border-radius: 0.5rem;
+  background: var(--muted-bg);
+}
+
+.segmented label {
+  padding: 0.4rem 0;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--bs-secondary-color);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segmented .btn-check:checked + label {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.segmented .btn-check:focus-visible + label {
+  box-shadow: var(--focus-ring);
+}
+
+/* Färgväljare */
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+
+.color-field input[type='color'] {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  cursor: pointer;
+}
+
+.color-field input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+.color-field input[type='color']::-webkit-color-swatch { border: 0; border-radius: 0.375rem; }
+.color-field input[type='color']::-moz-color-swatch { border: 0; border-radius: 0.375rem; }
+
+.color-field span {
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--bs-border-color);
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+.modal-body {
+  padding: 1.5rem 1.5rem 1rem;
+}
+
+.modal-footer {
+  border-top: 0;
+  padding: 0 1.5rem 1.25rem;
+  gap: 0.5rem;
+}
+
+.modal-footer > * {
+  margin: 0;
+}
+
+/* ---------- Toast ---------- */
+.app-toast {
+  width: auto;
+  min-width: 300px;
+  max-width: 420px;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.875rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.app-toast .bi-check-circle-fill { color: #4ade80; }
+.app-toast .bi-x-circle-fill { color: #f87171; }
+
+.app-toast .btn-close {
+  font-size: 0.65rem;
+}
+
+/* ---------- Animationer ---------- */
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+
+@keyframes highlight {
+  from { background-color: #f4f4f5; }
+  to   { background-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Låter långa namn kortas av med … inuti flex-layouten */
+.min-w-0 {
+  min-width: 0;
+}
